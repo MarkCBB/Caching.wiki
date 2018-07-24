@@ -1,5 +1,5 @@
-# Welcome to the MongoDB distributed Caching wiki!
-In this page:
+# Welcome!
+This is the MongoDB distributed Caching wiki. In this page:
 
 * [Usage](https://github.com/MarkCBB/Caching/wiki/Home/#usage)
 * [Options](https://github.com/MarkCBB/Caching/wiki/Home/#options)
