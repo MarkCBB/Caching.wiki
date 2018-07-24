@@ -2,12 +2,12 @@
 In this page:
 
 * [Usage](https://github.com/MarkCBB/Caching/wiki/Home/#usage)
-* [Options](https://github.com/MarkCBB/Caching/wiki/Home/_edit#options)
+* [Options](https://github.com/MarkCBB/Caching/wiki/Home/#options)
 * [Performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes)
 
 # Usage
 
-1. You should create a TTL index in order to have a clean collection in your MongoDB cluster. You can run a command as the following example. ([Learn more](https://github.com/MarkCBB/Caching/wiki/Home/_edit#removing-expired-values)).
+1. You should create a TTL index in order to have a clean collection in your MongoDB cluster. You can run a command as the following example. ([Learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values)).
 
 `db.<collection_name>.createIndex( { "EffectiveExpirationTimeUtc": 1 }, { "name": "CacheTTLIndex", expireAfterSeconds: 0 } )`
 
