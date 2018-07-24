@@ -1,9 +1,11 @@
-Welcome to the MongoDB Caching wiki!
-This project is still in preview, but you can start trying, testing and providing feedback (that will be really appreciated).
+# Welcome to the MongoDB Caching wiki!
+In this page:
 
-The documentation that you'll find here is currently a draft, but I guess enough to get started.
+* [Usage as a .net core session provider](https://github.com/MarkCBB/Caching/wiki/Home/#usage-as-a-net-core-session-provider)
+* [Options](https://github.com/MarkCBB/Caching/wiki/Home/_edit#options)
+* [Performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes)
 
-# Usage
+# Usage as a .net core session provider
 
 1. In a .net core web project install the nuget packages [Microsoft.AspNetCore.Session](https://www.nuget.org/packages/Microsoft.AspNetCore.Session/) and [MarkCBB.Extensions.Caching.MongoDB](https://www.nuget.org/packages/MarkCBB.Extensions.Caching.MongoDB/).
 
@@ -35,12 +37,11 @@ public void Configure(IApplicationBuilder app)
 }
 ```
 
-> **Do not rely on the index creation feature because probably will be removed. I'll go for an implementation in a package for tooling or for a complete documentation in the wiki detailing the best practices to build a well performant session database in mongoDB for this driver.**
-
 To learn more about the session usage in .net core you can use this sample project available in its repository https://github.com/aspnet/Session/blob/master/samples/SessionSample/Startup.cs
 
-# Performance notes
+# Options
 WIP
 
-# Options documentation
-WIP
+# Performance notes
+Is strongly recommended to create an index to these columns **in this order**: `Key`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`.
+
