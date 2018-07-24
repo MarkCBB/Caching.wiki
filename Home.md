@@ -57,4 +57,4 @@ Example:
 `db.<collection_name>.createIndex( { "_id": 1, "SlidingTimeTicks": 1, "AbsoluteExpirationTimeUtc" : 1, "EffectiveExpirationTimeUtc": 1, "Value" : 1 }, {"name": "CacheIndex"})`
 
 ## Removing expired values
-For performance reasons and to take the benefit of the built-in TTL index in mongoDB, this implementation does not check the expired values in every request or action. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section, or to define a process to delete the expired values (not recommended).
+For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), this implementation does not check the expired values in every request or action. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section, or to define a process to delete the expired values (not recommended).
