@@ -7,10 +7,11 @@ This is the MongoDB distributed Caching wiki. In this page:
 
 # Usage
 
-1. For performance reasons, **this driver does not remove the old documents by default**. You should create a TTL index in order to clean the old values. Running the following command MongoDB will remove periodically all expired values.
+1. Create the TTL index in your database. Running the following command MongoDB will remove periodically all expired values.
 
 `db.<collection_name>.createIndex( { "EffectiveExpirationTimeUtc": 1 }, { "name": "CacheTTLIndex", expireAfterSeconds: 0 } )`
 
+>For performance reasons, **this driver does not remove the old documents by default**. You should create a TTL index in order to clean the old values as is detailed above.
 > * If you can't create the TTL index you can use another strategy to remove the old values in the database. [Learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values).
 > * Is strongly recommended to read the [performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes).
 
@@ -63,13 +64,13 @@ DeleteOldValues|If true the process will send a query in every request to the da
 
 # Performance notes
 ## Ensuring index in queries
-Is strongly recommended to create an index to these columns **in this order**: `_id`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`. With this index queries can run as a covered queries, [learn more](https://docs.mongodb.com/manual/core/query-optimization/#covered-query).
+Is strongly recommended to create an index to these columns **in this order**: `_id`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`. With this index queries can run as a **covered queries**, [learn more](https://docs.mongodb.com/manual/core/query-optimization/#covered-query).
 
 Example:
 
 `db.<collection_name>.createIndex( { "_id": 1, "SlidingTimeTicks": 1, "AbsoluteExpirationTimeUtc" : 1, "EffectiveExpirationTimeUtc": 1, "Value" : 1 }, {"name": "CacheIndex"})`
 
 ## Removing expired values
-For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), this implementation does not check nor remove the expired values in every request to the database. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section.
+For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), by default this implementation does not check nor remove the expired values in every request to the database. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section.
 
 But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in every request to the database (including queries)** a query to remove all expired values will be send to the database.
