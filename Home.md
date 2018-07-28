@@ -11,9 +11,11 @@ This is the MongoDB distributed Caching wiki. In this page:
 
 `db.<collection_name>.createIndex( { "EffectiveExpirationTimeUtc": 1 }, { "name": "CacheTTLIndex", expireAfterSeconds: 0 } )`
 
-[Learn more about two strategies to clean the old values](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values).
+> * If you can't create the TTL index you can use another strategy to remove the old values in the database. [Learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values).
+> * Is strongly recommended to read the [performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes).
 
-To use it as a session store in a ASP.NET CORE project:
+## To use it as a session store in a ASP.NET CORE project:
+1. Make sure that you've created the TTL index as is detailed in the previous step.
 
 2. In a .net core web project install the nuget packages [Microsoft.AspNetCore.Session](https://www.nuget.org/packages/Microsoft.AspNetCore.Session/) and [MarkCBB.Extensions.Caching.MongoDB](https://www.nuget.org/packages/MarkCBB.Extensions.Caching.MongoDB/).
 
@@ -48,7 +50,9 @@ public void Configure(IApplicationBuilder app)
 To learn more about the session usage in .net core you can use this sample project available in its repository https://github.com/aspnet/Session/blob/master/samples/SessionSample/Startup.cs
 
 # Options
-Name|Description|Required|Default value
+The following are all the options that you can set when you create the MongoDBCache.
+
+Name|Description / Notes|Required|Default value
 --- | --- | --- | ---
 ConnectionString|Connection string to the database|Required|No default value.
 DatabaseName|database name used to store the values|Not required|"NetCoreCache"
@@ -66,6 +70,6 @@ Example:
 `db.<collection_name>.createIndex( { "_id": 1, "SlidingTimeTicks": 1, "AbsoluteExpirationTimeUtc" : 1, "EffectiveExpirationTimeUtc": 1, "Value" : 1 }, {"name": "CacheIndex"})`
 
 ## Removing expired values
-For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), this implementation does not check nor remove the expired values in every request or action. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section.
+For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), this implementation does not check nor remove the expired values in every request to the database. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section.
 
-But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in every request to the database (including queries)** a clean query to remove all expired values will be performed.
+But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in every request to the database (including queries)** a query to remove all expired values will be send to the database.
