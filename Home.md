@@ -32,7 +32,7 @@ DeleteOldValues|If true the process will send a query in every request to the da
 
 # Performance notes
 ## Ensuring index in queries
-Is strongly recommended to create an index to these columns **in this order**: `_id`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`. With this index queries can run as a **covered queries**, [learn more](https://docs.mongodb.com/manual/core/query-optimization/#covered-query).
+Is strongly recommended to create an index to these columns **in this order**: `_id`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`. With this index all queries can run as a **covered queries**, [learn more](https://docs.mongodb.com/manual/core/query-optimization/#covered-query).
 
 Example:
 
