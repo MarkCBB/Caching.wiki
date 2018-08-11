@@ -15,40 +15,8 @@ This is the MongoDB distributed Caching wiki. In this page:
 > * If you can't create the TTL index you can use another strategy to remove the old values in the database. [Learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values).
 > * Is strongly recommended to read the [performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes).
 
-## To use it as a session store in a ASP.NET CORE project:
-1. Make sure that you've created the TTL index as is detailed in the previous step.
-
-2. In a .net core web project install the nuget packages [Microsoft.AspNetCore.Session](https://www.nuget.org/packages/Microsoft.AspNetCore.Session/) and [MarkCBB.Extensions.Caching.MongoDB](https://www.nuget.org/packages/MarkCBB.Extensions.Caching.MongoDB/).
-
-3. In the `Startup` class set up the following:
-
-```C#
-public void ConfigureServices(IServiceCollection services)
-{
-(...)
-	services.AddDistributedMongoDBCache(o =>
-	{
-		o.ConnectionString = "<enter a valid connection string>";
-                o.DatabaseName = "<DatabaseName>";
-                o.CollectionName = "<CollectionName>";
-	});
-
-	services.AddSession(o =>
-	{
-		o.IdleTimeout = TimeSpan.FromSeconds(60);
-	});
-(...)
-}
-
-public void Configure(IApplicationBuilder app)
-{
-(...)
-	app.UseSession();
-(...)
-}
-```
-
-To learn more about the session usage in .net core you can use this sample project available in its repository https://github.com/aspnet/Session/blob/master/samples/SessionSample/Startup.cs
+## To use it as a session store in an ASP.NET CORE project:
+You can clone [this sample repo](https://github.com/MarkCBB/aspnet-mongodb-session-sample) or follow the steps detailed in its readme.
 
 # Options
 The following are all the options that you can set when you create the MongoDBCache.
