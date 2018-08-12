@@ -37,6 +37,9 @@ WIP
 ## Absolute Expiration vs Sliding Expiration
 WIP
 
+## Write concern and journaling
+WIP
+
 # Options
 The following are all the options that you can set.
 
