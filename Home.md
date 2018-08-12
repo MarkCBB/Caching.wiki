@@ -42,9 +42,10 @@ The following are all the options that you can set.
 
 Name|Description / Notes|Required|Default value
 --- | --- | --- | ---
-ConnectionString|Connection string to the database|Required|No default value.
+ConnectionString|Connection string to the database. Not used if MongoClientSettings are provided.|Required if no value is provided in option MongoClientSettings|No default value.
 DatabaseName|database name used to store the values|Not required|"NetCoreCache"
 CollectionName|Name of the collection used to store the values|Not required|"CacheItems"
 MaxRetries|Max retries in case of cluster exception (for example during the replica set election process). The default value combined with the default millis to wait means two minutes with one retry every half second|Not required|240
 MillisToWait|Millis to wait in every retry in case of retry. The default value combined with the MaxRetries to wait 240 default means two minutes with one retry every half second|Not required|500
 DeleteOldValues|If true the process will send a query in every request to the database to delete all expired elements. **Is strongly recommended to don't use this feature** and use the built-in TTL index [learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values)|Not required|false
+MongoClientSettings|MongoClientSettings to establish a connection. If a value is provided in this property the ConnectionString option is not used and all information regarding servers must be provided in this object|Not required if ConnectionString is provided|null
