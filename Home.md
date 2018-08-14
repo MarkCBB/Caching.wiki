@@ -19,6 +19,7 @@ This is the MongoDB distributed Caching wiki. In this page:
 You can clone [this sample repo](https://github.com/MarkCBB/aspnet-mongodb-session-sample) or follow the steps detailed in its readme.
 
 # Performance notes
+First three points are the most important.
 ## Ensuring index in queries
 Is strongly recommended to create an index to these columns **in this order**: `_id`, `SlidingTimeTicks`, `AbsoluteExpirationTimeUtc`, `EffectiveExpirationTimeUtc `and `Value`. With this index all queries can run as a **covered queries**, [learn more](https://docs.mongodb.com/manual/core/query-optimization/#covered-query).
 
@@ -26,19 +27,23 @@ Example:
 
 `db.<collection_name>.createIndex( { "_id": 1, "SlidingTimeTicks": 1, "AbsoluteExpirationTimeUtc" : 1, "EffectiveExpirationTimeUtc": 1, "Value" : 1 }, {"name": "CacheIndex"})`
 
-## Removing expired values
+## TTL index, removing expired values
 For performance reasons and to take the benefit of the [built-in TTL index in mongoDB](https://docs.mongodb.com/manual/tutorial/expire-data/#expire-data-from-collections-by-setting-ttl), by default this implementation does not check nor remove the expired values in every request to the database. To keep the collection clean is strongly recommended to use the TTL index as is detailed in the first step of the usage section.
 
-But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in every request to the database (including queries)** a query to remove all expired values will be send to the database.
+But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in each and every request to the database (including queries)** a query to remove all expired values will be send to the database.
 
 ## Memory tables
-WIP
+For some environments you could get high and predictable performance setting up mongoDB instances with In-Memory Storage Engine. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#in-memory-storage-engine) how to set it up, possible configurations, benefits, limitations...
 
 ## Absolute Expiration vs Sliding Expiration
-WIP
+Use absolute expiration whenever is possible. Absolute expiration has better performance than sliding expiration because no updated is needed in any communication to the database. Note that if the sliding expiration is used, time is updated every time even only reading the data.
 
 ## Write concern and journaling
-WIP
+Be careful setting these values if you use the MongoClientSettings to connect with MongoDB, this may cause hangs. Enabling journaling you may find a poor performance. Setting write concern to 0 means that no confirmation will be expected, so the process will continue even with the data not available to be queried. This causes unexpected behaviors when using mongoDB caching to store web session data.
+
+The default value is W1 and is the recommended value for a good balance with performance and data persistence. [Learn more](https://docs.mongodb.com/manual/reference/write-concern/).
+
+Keep in mind the different behavior of write concern and journaling when working with memory tables. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#durability)
 
 # Options
 The following are all the options that you can set.
