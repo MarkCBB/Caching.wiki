@@ -15,6 +15,11 @@ This is the MongoDB distributed Caching wiki. In this page:
 > * If you can't create the TTL index you can use another strategy to remove the old values in the database. [Learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values).
 > * Is strongly recommended to read the [performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes).
 
+Then you can install [the package](https://nuget.org/packages/MarkCBB.Extensions.Caching.MongoDB/) running the command:
+```
+dotnet add package MarkCBB.Extensions.Caching.MongoDB --version 2.1.1
+```
+
 ## To use it as a session store in an ASP.NET CORE project:
 You can clone [this sample repo](https://github.com/MarkCBB/aspnet-mongodb-session-sample) or follow the steps detailed in its readme.
 
@@ -33,15 +38,21 @@ For performance reasons and to take the benefit of the [built-in TTL index in mo
 But, as an alternative and if you don't have the possibility to create the TTL index, you can set the option DeleteOldValues to true. If this option is true, **in each and every request to the database (including queries)** a query to remove all expired values will be send to the database.
 
 ## Memory tables
-For some environments you could get high and predictable performance setting up mongoDB instances with In-Memory Storage Engine. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#in-memory-storage-engine) how to set it up, possible configurations, benefits, limitations...
+You could get high and predictable performance setting up mongoDB instances with In-Memory Storage Engine. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#in-memory-storage-engine) how to set it up, possible configurations, benefits, limitations...
 
 ## Absolute Expiration vs Sliding Expiration
-Use absolute expiration whenever is possible. Absolute expiration has better performance than sliding expiration because no updated is needed in any communication to the database. Note that if the sliding expiration is used, time is updated every time even only reading the data.
+Use absolute expiration whenever is possible. Absolute expiration has better performance than sliding expiration because no update is needed in any communication to the database.
+
+Note that if the sliding expiration is used, the expiration time is updated every time including when the data is only read.
 
 ## Write concern and journaling
-Be careful setting these values if you use the MongoClientSettings to connect with MongoDB, this may cause hangs. Enabling journaling you may find a poor performance. Setting write concern to 0 means that no confirmation will be expected, so the process will continue even with the data not available to be queried. This causes unexpected behaviors when using mongoDB caching to store web session data.
+Be careful setting these values if you use the MongoClientSettings to connect with MongoDB, this may cause hangs.
 
-The default value is W1 and is the recommended value for a good balance with performance and data persistence. [Learn more](https://docs.mongodb.com/manual/reference/write-concern/).
+**Enabling journaling you may find a poor performance**.
+
+Setting write concern to 0 means that no persistence confirmation will be expected. So the process will continue even with the data not available to be queried. This causes unexpected behaviors when using mongoDB caching to store web session data.
+
+The default value is W1 and is the recommended value for a good balance between performance and data persistence. [Learn more](https://docs.mongodb.com/manual/reference/write-concern/).
 
 Keep in mind the different behavior of write concern and journaling when working with memory tables. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#durability)
 
