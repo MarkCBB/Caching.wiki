@@ -3,7 +3,7 @@ This is the MongoDB distributed Caching wiki. In this page:
 
 * [Usage](https://github.com/MarkCBB/Caching/wiki/Home/#usage)
 * [Performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes)
-* [Options](https://github.com/MarkCBB/Caching/wiki/Home/#options)
+* [Options & settings](https://github.com/MarkCBB/Caching/wiki/Home/#options--settings)
 
 # Usage
 
@@ -56,8 +56,7 @@ The default value is W1 and is the recommended value for a good balance between 
 
 Keep in mind the different behavior of write concern and journaling when working with memory tables. [Learn more](https://docs.mongodb.com/manual/core/inmemory/#durability)
 
-# Options
-The following are all the options that you can set.
+# Options & settings
 
 Name|Description / Notes|Required|Default value
 --- | --- | --- | ---
@@ -67,4 +66,4 @@ CollectionName|Name of the collection used to store the values|Not required|"Cac
 MaxRetries|Max retries in case of cluster exception (for example during the replica set election process). The default value combined with the default millis to wait means two minutes with one retry every half second|Not required|240
 MillisToWait|Millis to wait in every retry in case of retry. The default value combined with the MaxRetries to wait 240 default means two minutes with one retry every half second|Not required|500
 DeleteOldValues|If true the process will send a query in every request to the database to delete all expired elements. **Is strongly recommended to don't use this feature** and use the built-in TTL index [learn more](https://github.com/MarkCBB/Caching/wiki/Home/#removing-expired-values)|Not required|false
-MongoClientSettings|MongoClientSettings to establish a connection. If a value is provided in this property the ConnectionString option is not used and all information regarding servers must be provided in this object|Not required if ConnectionString is provided|null
+MongoClientSettings|MongoClientSettings to establish a connection. If a value is provided in the property MongoClientSettings, the ConnectionString option is not used and all information regarding the connection must be provided in this object|Required if ConnectionString is not provided|null
