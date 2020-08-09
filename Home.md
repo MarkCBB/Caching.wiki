@@ -5,7 +5,7 @@ This is the MongoDB distributed Caching wiki. In this page:
 * [Performance notes](https://github.com/MarkCBB/Caching/wiki/Home/#performance-notes)
 * [Options & settings](https://github.com/MarkCBB/Caching/wiki/Home/#options--settings)
 
-**Are you using .net core 3.0?**
+## Are you using .net core 3.0?
 
 **Then upgrade the MongoDB driver to the version 2.8.1 or higher.** This version fixes an issue when using .net core 3.0 ([Learn more](https://stackoverflow.com/a/56167738)).
 
