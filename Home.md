@@ -7,9 +7,11 @@ This is the MongoDB distributed Caching wiki. In this page:
 
 ## Are you using .net core 3.0?
 
-**Then upgrade the MongoDB driver to the version 2.8.1 or higher.** This version fixes an issue when using .net core 3.0 ([Learn more](https://stackoverflow.com/a/56167738)).
+**Then upgrade the package to the version 2.1.2 or higher.**
 
-Soon I'll deploy a new version of the package setting the minimum version of the MongoDB driver to 2.8.1. Until then, you can manually upgrade the MongoDB driver in the solution and everything will work as expected.
+Or **upgrade the MongoDB driver to the version 2.8.1 or higher.**
+
+This version of the driver fixes an issue when using .net core 3.0 ([Learn more](https://stackoverflow.com/a/56167738)) and the version 2.1.2 of the package upgrades the MongoDB driver dependency to the version 2.8.1.
 
 # Usage
 
